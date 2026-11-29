@@ -1,0 +1,14 @@
+{
+  "name": "andybox",
+  "private": true,
+  "workspaces": ["client"],
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build:ui": "npm run build -w client",
+    "build:api": "dotnet build",
+    "build": "npm run build:ui && npm run build:api",
+    "refresh": "dotnet clean && npm run build",
+    "run": "dotnet run --no-build --project server/AndyBox.Host",
+    "start": "npm run build && npm run run"
+  }
+}

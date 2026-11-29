@@ -1,0 +1,26 @@
+using AndyBox.Host;
+using AndyBox.Sdk;
+using ChattyCathy.Server;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<Sessions>();
+builder.Services.AddSingleton<Games>();
+
+// Add new games here:
+builder.Services.AddSingleton<IGame, ChattyCathyGame>();
+
+var app = builder.Build();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.MapAndyBoxApi();
+app.MapHub<GameHub>("/hub");
+app.MapFallbackToFile("index.html");
+
+app.Lifetime.ApplicationStarted.Register(() =>
+    Console.WriteLine($"\n  AndyBox is running. Open this on the TV: http://{LanAddress.Find() ?? "localhost"}:5000\n"));
+
+app.Run();

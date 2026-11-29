@@ -1,0 +1,12 @@
+.chatty-messages {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+  background: #f7f7f7;
+  border: 1px solid #ccc;
+  line-height: 1.5;
+  height: calc(20 * 1.5em + 18px);
+  overflow: hidden;
+}
+
+.chatty-messages li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
