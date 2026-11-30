@@ -4,8 +4,8 @@ AndyBox is a collection of party games played on a TV, with phones as controller
 
 A PC on your home network runs the AndyBox server. The TV opens AndyBox in its web browser and picks a game. Everyone else scans the QR code on the TV with their phone, enters a name, and plays from their phone's browser.
 
-- **[HOW-TO-RUN.md](HOW-TO-RUN.md)**: what you need installed, and how to start it.
-- **[ADDING-A-GAME.md](ADDING-A-GAME.md)**: step by step, how to add a new game.
+- **[HowToRun.md](HowToRun.md)**: what you need installed, and how to start it.
+- **[HowToAddNewGames.md](games/HowToAddNewGames.md)**: step by step, how to add a new game.
 
 ## How a game night works
 

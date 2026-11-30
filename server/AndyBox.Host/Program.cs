@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<Sessions>();
 builder.Services.AddSingleton<Games>();
+builder.Services.AddSingleton<Updates>();
 
 // Add new games here:
 builder.Services.AddSingleton<IGame, ChattyCathyGame>();

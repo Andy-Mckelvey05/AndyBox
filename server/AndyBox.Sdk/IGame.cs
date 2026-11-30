@@ -11,4 +11,10 @@ public interface IGame
     object GetHostView();
 
     void Reset();
+
+    object? GetPlayerView(string playerName) => null;
+
+    void PlayerJoined(string playerName) { }
+
+    void PlayerLeft(string playerName) { }
 }

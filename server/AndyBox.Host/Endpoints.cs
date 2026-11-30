@@ -43,9 +43,10 @@ public static class Endpoints
         });
 
         api.MapPost("/games/{gameId}/players", async (string gameId, JoinRequest body, HttpResponse res,
-            Sessions sessions, Games games, IHubContext<GameHub> hub) =>
+            Sessions sessions, Games games, IHubContext<GameHub> hub, Updates updates) =>
         {
-            if (games.Find(gameId) is null) return Error(404, $"Unknown game \"{gameId}\".");
+            var game = games.Find(gameId);
+            if (game is null) return Error(404, $"Unknown game \"{gameId}\".");
 
             switch (sessions.TryJoin(gameId, body.Name, out var name, out var token))
             {
@@ -54,7 +55,9 @@ public static class Endpoints
             }
 
             Cookies.Set(res, Cookies.PlayerName(gameId), token!);
+            lock (games.Lock) game.PlayerJoined(name);
             await hub.Clients.Group(GameHub.HostGroup(gameId)).SendAsync("Players", sessions.PlayerNames(gameId));
+            await updates.SendAsync(gameId);
             return Results.Ok();
         });
 
@@ -65,13 +68,16 @@ public static class Endpoints
         });
 
         api.MapDelete("/games/{gameId}/players/me", async (string gameId, HttpRequest req, HttpResponse res,
-            Sessions sessions, IHubContext<GameHub> hub) =>
+            Sessions sessions, Games games, IHubContext<GameHub> hub, Updates updates) =>
         {
-            if (!sessions.Leave(gameId, Cookies.Read(req, Cookies.PlayerName(gameId))))
-                return Error(401, "You haven't joined this game.");
+            var player = sessions.Leave(gameId, Cookies.Read(req, Cookies.PlayerName(gameId)));
+            if (player is null) return Error(401, "You haven't joined this game.");
 
             Cookies.Delete(res, Cookies.PlayerName(gameId));
+            var game = games.Find(gameId);
+            if (game is not null) lock (games.Lock) game.PlayerLeft(player.Name);
             await hub.Clients.Group(GameHub.HostGroup(gameId)).SendAsync("Players", sessions.PlayerNames(gameId));
+            await updates.SendAsync(gameId);
             return Results.Ok();
         });
     }

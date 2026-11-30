@@ -86,16 +86,21 @@ public class Sessions
         }
     }
 
-    public bool Leave(string gameId, string? playerToken)
+    public Player? Leave(string gameId, string? playerToken)
     {
-        if (playerToken is null) return false;
-        lock (_lock) return Get(gameId).PlayersByTokenHash.Remove(Tokens.Hash(playerToken));
+        if (playerToken is null) return null;
+        lock (_lock) return Get(gameId).PlayersByTokenHash.Remove(Tokens.Hash(playerToken), out var player) ? player : null;
     }
 
     public Player? FindPlayer(string gameId, string? playerToken)
     {
         if (playerToken is null) return null;
         lock (_lock) return Get(gameId).PlayersByTokenHash.GetValueOrDefault(Tokens.Hash(playerToken));
+    }
+
+    public Player[] Players(string gameId)
+    {
+        lock (_lock) return Get(gameId).PlayersByTokenHash.Values.ToArray();
     }
 
     public string[] PlayerNames(string gameId)

@@ -12,6 +12,7 @@ export default function PlayScreen() {
   const [me, setMe] = useState<{ name: string } | null | "unknown">("unknown");
   const [connection, setConnection] = useState<HubConnection | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [view, setView] = useState<unknown>(null);
 
   useEffect(() => {
     if (!game) return;
@@ -25,6 +26,7 @@ export default function PlayScreen() {
         if (stopped) return;
         setMe(player);
         const c = connect((c) => c.invoke("WatchAsPlayer", game.id), setError);
+        c.on("PlayerView", setView);
         c.on("SessionEnded", () => navigate(`/join/${game.id}`, { replace: true }));
         setConnection(c);
         stop = () => c.stop();
@@ -56,7 +58,7 @@ export default function PlayScreen() {
     <main className="phone">
       <p>Playing as {me.name}</p>
       <Suspense fallback={<p>Loading…</p>}>
-        <game.PlayerView send={send} />
+        <game.PlayerView view={view} send={send} />
       </Suspense>
       <button onClick={leave}>Leave game</button>
     </main>

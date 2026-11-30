@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace AndyBox.Host;
 
-public class GameHub(Sessions sessions, Games games) : Hub
+public class GameHub(Sessions sessions, Games games, Updates updates) : Hub
 {
     public static string HostGroup(string gameId) => $"host:{gameId}";
     public static string PlayerGroup(string gameId) => $"players:{gameId}";
+    public static string PlayerGroup(string gameId, Guid playerId) => $"player:{gameId}:{playerId}";
 
     private HttpRequest? Request => Context.GetHttpContext()?.Request;
 
@@ -31,11 +32,16 @@ public class GameHub(Sessions sessions, Games games) : Hub
 
     public async Task WatchAsPlayer(string gameId)
     {
-        if (games.Find(gameId) is null) throw new HubException($"Unknown game \"{gameId}\".");
-        if (sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId))) is null)
-            throw new HubException("Join the game first.");
+        var game = games.Find(gameId) ?? throw new HubException($"Unknown game \"{gameId}\".");
+        var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId)))
+            ?? throw new HubException("Join the game first.");
 
         await Groups.AddToGroupAsync(Context.ConnectionId, PlayerGroup(gameId));
+        await Groups.AddToGroupAsync(Context.ConnectionId, PlayerGroup(gameId, player.Id));
+
+        object? view;
+        lock (games.Lock) view = game.GetPlayerView(player.Name);
+        await Clients.Caller.SendAsync("PlayerView", view);
     }
 
     public async Task SendAction(string gameId, string type, JsonElement payload)
@@ -44,14 +50,8 @@ public class GameHub(Sessions sessions, Games games) : Hub
         var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId)))
             ?? throw new HubException("Join the game first.");
 
-        object view;
-        lock (games.Lock)
-        {
-            game.HandleAction(player.Name, type, payload);
-            view = game.GetHostView();
-        }
-
-        await Clients.Group(HostGroup(gameId)).SendAsync("HostView", view);
+        lock (games.Lock) game.HandleAction(player.Name, type, payload);
+        await updates.SendAsync(gameId);
     }
 
     public override async Task OnDisconnectedAsync(Exception? exception)
