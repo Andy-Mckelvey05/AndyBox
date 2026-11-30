@@ -11,30 +11,46 @@ export default function JoinScreen() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (game) api("GET", `/games/${game.id}/players/me`).then(() => navigate(`/play/${game.id}`, { replace: true }), () => {});
+    if (game)
+      api("GET", `/games/${game.id}/players/me`).then(
+        () => navigate(`/play/${game.id}`, { replace: true }),
+        () => {},
+      );
   }, [game, navigate]);
 
   if (!game) return <p>Error 404: Unknown game "{gameId}".</p>;
 
   return (
-    <main className="phone">
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (!name.trim()) return;
-          try {
-            await api("POST", `/games/${game.id}/players`, { name });
-            navigate(`/play/${game.id}`, { replace: true });
-          } catch (err) {
-            setError((err as Error).message);
-          }
-        }}
-      >
-        <h1>Join {game.name}</h1>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={35} autoFocus />
-        <button type="submit">Join</button>
-        {error && <p>{error}</p>}
-      </form>
-    </main>
+    <div className="shell">
+      <main className="phone">
+        <p className="wordmark wordmark-small">
+          Andy<span>Box</span>
+        </p>
+        <form
+          className="join-card"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!name.trim()) return;
+            try {
+              await api("POST", `/games/${game.id}/players`, { name });
+              navigate(`/play/${game.id}`, { replace: true });
+            } catch (err) {
+              setError((err as Error).message);
+            }
+          }}
+        >
+          <h1>Join {game.name}</h1>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name"
+            maxLength={35}
+            autoFocus
+          />
+          <button type="submit">Join</button>
+          {error && <p>{error}</p>}
+        </form>
+      </main>
+    </div>
   );
 }
