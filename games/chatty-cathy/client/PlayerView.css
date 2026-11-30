@@ -5,6 +5,14 @@
 .chatty-phone p { margin: 0; }
 .chatty-leave { margin-top: auto; }
 
-.chatty-phone input, .chatty-phone button { font: inherit; padding: 12px; }
+.chatty-phone input, .chatty-phone button { font: inherit; padding: 12px; border-radius: 4px; }
 .chatty-phone input { background: #ffffff; border: 1px solid #808080; color: #000000; }
-.chatty-phone button { background: #c0c0c0; border: 1px solid #808080; color: #000080; }
+
+.chatty-phone button {
+  background: linear-gradient(#f4f4f4, #c0c0c0);
+  border: 1px solid #808080;
+  border-bottom-color: #404040;
+  color: #000080;
+}
+
+.chatty-phone button:active { background: linear-gradient(#b4b4b4, #d4d4d4); border-color: #404040 #808080 #808080; }

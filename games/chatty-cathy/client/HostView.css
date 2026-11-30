@@ -18,4 +18,4 @@
 
 .chatty-messages li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.chatty-messages strong { color: #0000ee; font-weight: normal; }
+.chatty-messages strong { font-weight: normal; }

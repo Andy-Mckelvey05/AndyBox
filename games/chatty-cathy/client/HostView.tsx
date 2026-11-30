@@ -5,7 +5,7 @@ import "@fontsource/dotgothic16/index.css";
 import "./HostView.css";
 
 type ChattyView = {
-  messages: { name: string; text: string }[];
+  messages: { name: string; text: string; colour: string }[];
   total: number;
 };
 
@@ -28,7 +28,7 @@ export default function HostView({ view }: HostViewProps) {
         {messages.length === 0 && <li>No messages yet</li>}
         {[...messages].reverse().map((message, i) => (
           <li key={total - i}>
-            <strong>{message.name}:</strong> {message.text}
+            <strong style={{ color: message.colour }}>{message.name}:</strong> {message.text}
           </li>
         ))}
       </ul>
