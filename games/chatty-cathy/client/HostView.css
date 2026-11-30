@@ -1,11 +1,18 @@
+.chatty {
+  font-family: "DotGothic16", monospace;
+  font-size: 3.3vh;
+}
+
+.chatty h1 { font-size: 2em; font-weight: normal; margin: 0 0 0.3em; }
+
 .chatty-messages {
   list-style: none;
   margin: 0;
   padding: 8px 12px;
   background: #f7f7f7;
   border: 1px solid #ccc;
-  line-height: 1.5;
-  height: calc(20 * 1.5em + 18px);
+  line-height: 1.2;
+  height: calc(20 * 1.2em + 18px);
   overflow: hidden;
 }
 

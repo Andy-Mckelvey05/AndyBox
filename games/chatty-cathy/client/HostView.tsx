@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { HostViewProps } from "../../../client/src/games/registry";
 import messageSound from "./ChattyCathy-MessageReceived.wav";
+import "@fontsource/dotgothic16/index.css";
 import "./HostView.css";
 
 type ChattyView = {
@@ -21,7 +22,7 @@ export default function HostView({ view }: HostViewProps) {
   }, [view, total]);
 
   return (
-    <>
+    <div className="chatty">
       <h1>Chatty Cathy</h1>
       <ul className="chatty-messages">
         {messages.length === 0 && <li>No messages yet</li>}
@@ -31,6 +32,6 @@ export default function HostView({ view }: HostViewProps) {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

@@ -17,4 +17,4 @@ A PC on your home network runs the AndyBox server. The TV opens AndyBox in its w
 
 | Game | What it is |
 |---|---|
-| **Chatty Cathy** | A chat room on the big screen. Players type messages on their phones, and the latest 20 appear on the TV, newest first. |
+| **Chatty Cathy** | A Basic Chat Room |
