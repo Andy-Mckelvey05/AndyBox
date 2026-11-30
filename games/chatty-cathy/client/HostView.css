@@ -3,17 +3,19 @@
   font-size: 3.3vh;
 }
 
-.chatty h1 { font-size: 2em; font-weight: normal; margin: 0 0 0.3em; }
+.chatty h1 { font-size: 2em; font-weight: normal; margin: 0 0 0.3em; color: #000080; }
 
 .chatty-messages {
   list-style: none;
   margin: 0;
   padding: 8px 12px;
-  background: #f7f7f7;
-  border: 1px solid #ccc;
+  background: #ffffff;
+  border: 1px solid #808080;
   line-height: 1.2;
   height: calc(20 * 1.2em + 18px);
   overflow: hidden;
 }
 
 .chatty-messages li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chatty-messages strong { color: #0000ee; font-weight: normal; }

@@ -55,12 +55,10 @@ export default function PlayScreen() {
   };
 
   return (
-    <main className="phone">
-      <p>Playing as {me.name}</p>
+    <main className={`game-page game-${game.id}`}>
       <Suspense fallback={<p>Loading…</p>}>
-        <game.PlayerView view={view} send={send} />
+        <game.PlayerView view={view} send={send} playerName={me.name} leave={leave} />
       </Suspense>
-      <button onClick={leave}>Leave game</button>
     </main>
   );
 }

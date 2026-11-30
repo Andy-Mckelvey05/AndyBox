@@ -5,6 +5,8 @@ export type HostViewProps = { view: unknown };
 export type PlayerViewProps = {
   view: unknown;
   send: (type: string, payload: unknown) => Promise<void>;
+  playerName: string;
+  leave: () => void;
 };
 
 type GameInfo = {

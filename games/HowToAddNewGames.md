@@ -34,10 +34,17 @@ export default function HostView({ view }: HostViewProps) {
 ```tsx
 import type { PlayerViewProps } from "../../../client/src/games/registry";
 
-export default function PlayerView({ send }: PlayerViewProps) {
-  return <button onClick={() => send("press", {})}>Press</button>;
+export default function PlayerView({ send, playerName, leave }: PlayerViewProps) {
+  return (
+    <>
+      <p>Playing as {playerName}</p>
+      <button onClick={() => send("press", {})}>Press</button>
+      <button onClick={leave}>Leave game</button>
+    </>
+  );
 }
 ```
+**Every game must have a button that calls `leave()`**, otherwise players can't leave. `leave()` already asks "Are you sure?".
 
 ## 3. Add the C# project
 

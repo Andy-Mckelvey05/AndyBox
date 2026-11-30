@@ -1,0 +1,10 @@
+.game-chatty-cathy { font-family: "DotGothic16", monospace; font-size: 18px; }
+
+.chatty-phone { max-width: 480px; min-height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 12px; }
+.chatty-phone form { display: flex; flex-direction: column; gap: 12px; }
+.chatty-phone p { margin: 0; }
+.chatty-leave { margin-top: auto; }
+
+.chatty-phone input, .chatty-phone button { font: inherit; padding: 12px; }
+.chatty-phone input { background: #ffffff; border: 1px solid #808080; color: #000000; }
+.chatty-phone button { background: #c0c0c0; border: 1px solid #808080; color: #000080; }
