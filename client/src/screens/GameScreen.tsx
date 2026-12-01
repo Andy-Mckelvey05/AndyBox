@@ -69,11 +69,14 @@ export default function GameScreen() {
       <aside>
         <h2>Join on your phone</h2>
         {url && <QRCodeSVG value={url} size={200} marginSize={2} />}
-        <ul>
-          {players.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+        <div className="players">
+          <h3>Players online: {players.length}</h3>
+          <ul>
+            {players.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
         <button onClick={endSession}>End session</button>
       </aside>
     </main>
