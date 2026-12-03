@@ -1,0 +1,21 @@
+/* TV */
+.gw-tv { font-family: system-ui, sans-serif; height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 12px; }
+.gw-tv h1, .gw-tv h2, .gw-tv p { margin: 0; }
+.gw-message { font-weight: bold; }
+
+/* list and previews */
+.gw-set-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.gw-set-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; font: inherit; }
+.gw-set-card img { height: 100px; max-width: 100%; object-fit: contain; }
+.gw-status, .gw-preview-title, .gw-preview-buttons { display: flex; align-items: center; gap: 12px; }
+.gw-status { justify-content: space-between; }
+.gw-preview-title img { height: 60px; }
+
+.gw-turn { text-align: center; font-size: 2.4rem; }
+
+/* guess reveal */
+.gw-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.gw-reveal { display: flex; gap: 48px; align-items: flex-end; }
+.gw-reveal-column { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 30vh; text-align: center; font-size: 1.8rem; }
+.gw-reveal-column .gw-card { width: 100%; }
+.gw-winner { font-size: 3.5rem; font-weight: bold; }

@@ -1,0 +1,30 @@
+/* phones */
+.game-guess-whom { font-family: system-ui, sans-serif; }
+.gw-phone { height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 8px; }
+.gw-phone p { margin: 0; }
+
+.gw-header, .gw-header-buttons, .gw-bar { display: flex; align-items: center; gap: 6px; }
+.gw-header { justify-content: space-between; }
+.gw-button-small { padding: 6px 8px; }
+.gw-instruction, .gw-waiting-turn, .gw-your-turn { text-align: center; }
+
+/* bottom bar */
+.gw-bar { flex-wrap: wrap; }
+.gw-bar .gw-button { flex: 1; }
+.gw-your-turn { width: 100%; font-weight: bold; }
+
+/* result screens */
+.gw-centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.gw-big-text { font-size: 1.3rem; }
+.gw-result { font-size: 2.6rem; font-weight: bold; }
+.gw-small-card { width: 140px; display: flex; }
+.gw-small-card .gw-card { width: 100%; }
+
+/* Guessing */
+.gw-phone-guessing { background: #fff1d6; }
+
+/* See my character*/
+.gw-popup { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+.gw-popup-card { background: #fff; padding: 16px; width: min(70vw, 280px); text-align: center; }
+.gw-popup-card p { margin: 0 0 8px; font-weight: bold; }
+.gw-popup-card .gw-card { width: 100%; }
