@@ -31,9 +31,13 @@ export default function HostView({ view, send }: HostViewProps) {
   const set = findSet(state.set);
   const previewSet = findSet(preview);
   const enoughPlayers = state.players.length === 2;
+  let teamClass = "";
+  if (state.phase === "playing") {
+    teamClass = state.turn === state.red ? " gw-tv-red" : " gw-tv-blue";
+  }
 
   return (
-    <div className="gw-tv">
+    <div className={`gw-tv${teamClass}`}>
       <h1 className="gw-title">Guess Whom</h1>
 
       {state.phase === "choosing-set" && previewSet && (
@@ -102,7 +106,7 @@ export default function HostView({ view, send }: HostViewProps) {
 
       {state.phase === "playing" && set && (
         <>
-          <h2 className="gw-turn">{state.turn}'s turn</h2>
+          <h2 className={state.turn === state.red ? "gw-turn gw-text-red" : "gw-turn gw-text-blue"}>{state.turn}'s turn</h2>
           <FaceGrid count={set.faces.length}>
             {set.faces.map((face) => (
               <FaceCard key={face.id} face={face} />
@@ -135,15 +139,17 @@ function Reveal({ result, send, setId }: { result: GuessResult; send: HostViewPr
     <div className="gw-modal">
       <div className="gw-reveal">
         <div className="gw-reveal-column">
-          <p>{result.guesser} guesses…</p>
+          <p>{result.guesser}'s guess</p>
           {guess && <FaceCard face={guess} />}
         </div>
         <div className="gw-reveal-column">
-          <p>{result.opponent}'s character was…</p>
+          <p>{result.opponent}'s character</p>
           {answer && <FaceCard face={answer} />}
         </div>
       </div>
-            <p className="gw-winner">{result.correct ? "Correct!" : "Incorrect!"}</p>
+      <p className={result.correct ? "gw-winner gw-winner-correct" : "gw-winner gw-winner-wrong"}>
+        {result.correct ? "Correct!" : "Incorrect!"}
+      </p>
     </div>
   );
 }

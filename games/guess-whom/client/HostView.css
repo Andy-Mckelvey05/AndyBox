@@ -1,21 +1,50 @@
-/* TV */
-.gw-tv { font-family: system-ui, sans-serif; height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 12px; }
-.gw-tv h1, .gw-tv h2, .gw-tv p { margin: 0; }
-.gw-message { font-weight: bold; }
+/* Guess Whom on the TV */
+.gw-tv {
+  font-family: system-ui, sans-serif; color: #1d1d1f;
+  height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 12px;
+}
+.gw-tv h2 { margin: 0; }
 
-/* list and previews */
-.gw-set-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.gw-set-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; font: inherit; }
-.gw-set-card img { height: 100px; max-width: 100%; object-fit: contain; }
-.gw-status, .gw-preview-title, .gw-preview-buttons { display: flex; align-items: center; gap: 12px; }
-.gw-status { justify-content: space-between; }
-.gw-preview-title img { height: 60px; }
+/* background changes on whose turn it is */
+body:has(.gw-tv) { transition: background-color 0.4s; }
+body:has(.gw-tv-red) { background: #ffdedb; }
+body:has(.gw-tv-blue) { background: #e8f1fc; }
+.gw-title { margin: 0; font-size: 2.2rem; }
+.gw-message { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fff3cd; border: 1px solid #f0d58c; font-weight: 700; }
 
-.gw-turn { text-align: center; font-size: 2.4rem; }
+/* one card per set */
+.gw-set-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.gw-set-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 16px; cursor: pointer;
+  font: inherit; color: inherit; background: #fff; border: 2px solid #d0d0d0; border-radius: 12px;
+}
+.gw-set-card:hover, .gw-set-card:focus-visible { border-color: #86d31e; outline: none; }
+.gw-set-card img { width: 100%; max-width: 180px; height: 100px; object-fit: contain; }
+.gw-set-card strong { font-size: 1.2rem; }
+.gw-set-card span { color: #555; }
+.gw-set-count { font-size: 0.85rem; }
 
-/* guess reveal */
-.gw-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
-.gw-reveal { display: flex; gap: 48px; align-items: flex-end; }
-.gw-reveal-column { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 30vh; text-align: center; font-size: 1.8rem; }
-.gw-reveal-column .gw-card { width: 100%; }
-.gw-winner { font-size: 3.5rem; font-weight: bold; }
+/* Set preview */
+.gw-preview-title { display: flex; align-items: center; gap: 16px; }
+.gw-preview-title img { height: 70px; width: auto; max-width: 160px; object-fit: contain; }
+.gw-preview-title p { margin: 4px 0 0; color: #555; }
+.gw-preview-buttons { display: flex; gap: 10px; }
+
+/* title row */
+.gw-status { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+/* Picking and playing */
+.gw-turn { margin: 0; font-size: 2.6rem; font-weight: 800; text-align: center; }
+
+/* The guess reveal */
+.gw-modal {
+  position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.8); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+}
+.gw-reveal { display: flex; gap: 64px; align-items: flex-end; }
+.gw-reveal-column { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 30vh; }
+.gw-reveal-column p { margin: 0; font-size: 1.8rem; font-weight: 600; text-align: center; color: #ddd; white-space: nowrap; }
+.gw-reveal-column .gw-card { width: 100%; font-size: 1.8rem; }
+.gw-winner { margin: 0; font-size: 4rem; font-weight: 800; }
+.gw-winner-correct { color: #7ee07e; }
+.gw-winner-wrong { color: #ff8a80; }

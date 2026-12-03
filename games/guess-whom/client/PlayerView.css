@@ -1,30 +1,46 @@
 /* phones */
-.game-guess-whom { font-family: system-ui, sans-serif; }
-.gw-phone { height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 8px; }
-.gw-phone p { margin: 0; }
+.game-guess-whom { font-family: system-ui, sans-serif; color: #1d1d1f; }
 
-.gw-header, .gw-header-buttons, .gw-bar { display: flex; align-items: center; gap: 6px; }
-.gw-header { justify-content: space-between; }
-.gw-button-small { padding: 6px 8px; }
-.gw-instruction, .gw-waiting-turn, .gw-your-turn { text-align: center; }
+/* Your team colour */
+.gw-team-red { --team: #e53935; --team-text: #c62828; --team-faded: #ffdedb; --team-strong: #ffd2ca; }
+.gw-team-blue { --team: #4a90e2; --team-text: #2a69b8; --team-faded: #e8f1fc; --team-strong: #cddff7; }
+.gw-team-red, .gw-team-blue { background: var(--team-faded); box-shadow: 0 0 0 16px var(--team-faded); }
+.gw-team-red .gw-button-main, .gw-team-blue .gw-button-main { background: var(--team-text); border-color: var(--team-text); }
 
-/* bottom bar */
-.gw-bar { flex-wrap: wrap; }
-.gw-bar .gw-button { flex: 1; }
-.gw-your-turn { width: 100%; font-weight: bold; }
+.gw-phone { height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 10px; }
+.gw-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gw-header-buttons { display: flex; gap: 6px; }
+.gw-playing-as { margin: 0; font-weight: 700; }
+.gw-button-small { padding: 6px 10px; font-size: 0.9rem; }
+.gw-instruction { margin: 0; font-weight: 700; text-align: center; }
 
-/* result screens */
-.gw-centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
-.gw-big-text { font-size: 1.3rem; }
-.gw-result { font-size: 2.6rem; font-weight: bold; }
-.gw-small-card { width: 140px; display: flex; }
+.gw-centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.gw-big-text { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.gw-message { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fff3cd; border: 1px solid #f0d58c; font-weight: 700; }
+.gw-small-card { width: 140px; }
 .gw-small-card .gw-card { width: 100%; }
 
-/* Guessing */
-.gw-phone-guessing { background: #fff1d6; }
+/* The bar at the bottom */
+.gw-bar { display: flex; gap: 8px; align-items: center; }
+.gw-bar .gw-button { flex: 1; }
+.gw-bar-your-turn { flex-wrap: wrap; padding: 10px; border-radius: 12px; background: #fff; border: 2px solid var(--team, #1f6feb); }
+.gw-your-turn { width: 100%; text-align: center; font-weight: 800; color: var(--team-text, #1f6feb); }
+/* Not your turn */
+.gw-bar-waiting { background: transparent; border-color: transparent; }
+.gw-bar-waiting .gw-your-turn { color: #555; }
+.gw-bar-waiting .gw-button { visibility: hidden; }
 
-/* See my character*/
-.gw-popup { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
-.gw-popup-card { background: #fff; padding: 16px; width: min(70vw, 280px); text-align: center; }
-.gw-popup-card p { margin: 0 0 8px; font-weight: bold; }
-.gw-popup-card .gw-card { width: 100%; }
+/* Guessing */
+.gw-team-red.gw-phone-guessing, .gw-team-blue.gw-phone-guessing { background: var(--team-strong); box-shadow: 0 0 0 16px var(--team-strong); }
+.gw-phone-guessing .gw-instruction { color: var(--team-text); }
+
+/* See my character */
+.gw-popup { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+.gw-popup-card { background: #fff; border-radius: 16px; padding: 16px; width: min(70vw, 280px); text-align: center; }
+.gw-popup-card p { margin: 0 0 10px; font-weight: 800; font-size: 1.2rem; }
+.gw-popup-card .gw-card { width: 100%; font-size: 1.3rem; }
+
+/* Result */
+.gw-result { margin: 0; font-size: 3rem; font-weight: 800; }
+.gw-phone-won .gw-result { color: #1b5e20; }
+.gw-phone-lost .gw-result { color: #b71c1c; }

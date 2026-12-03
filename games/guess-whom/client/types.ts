@@ -19,13 +19,18 @@ export type HostState = {
   turn: string | null;
   result: GuessResult | null;
   message: string | null;
+  red: string | null;
+  blue: string | null;
 };
+
+export type Team = "red" | "blue";
 
 export type PlayerState = {
   phase: Phase;
   set: string | null;
   faces: string[];
   playerCount: number;
+  team: Team | null;
   mySecret: string | null;
   crossedOut: string[];
   turn: string | null;

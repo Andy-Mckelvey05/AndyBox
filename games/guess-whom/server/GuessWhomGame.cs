@@ -16,6 +16,7 @@ public class GuessWhomGame : IGame
     private string? _turn;
     private GuessResult? _result;
     private string? _message;
+    private string? _redPlayer;
 
     public string Id
     {
@@ -86,6 +87,7 @@ public class GuessWhomGame : IGame
 
         _setId = setId;
         _message = null;
+        _redPlayer = _players[Random.Shared.Next(_players.Count)];
         _phase = GamePhase.PickingCharacters;
     }
 
@@ -123,7 +125,7 @@ public class GuessWhomGame : IGame
         if (_secrets.Count == 2)
         {
             _phase = GamePhase.Playing;
-            _turn = _players[Random.Shared.Next(_players.Count)];
+            _turn = _redPlayer;
             foreach (var player in _players)
             {
                 _crossedOut[player] = [];
@@ -180,6 +182,8 @@ public class GuessWhomGame : IGame
             turn = _turn,
             result = _result,
             message = _message,
+            red = _redPlayer,
+            blue = BluePlayer(),
         };
     }
 
@@ -203,6 +207,7 @@ public class GuessWhomGame : IGame
             set = _setId,
             faces = _faces.ToArray(),
             playerCount = _players.Count,
+            team = TeamOf(playerName),
             mySecret = mySecret,
             crossedOut = crossed.ToArray(),
             turn = _turn,
@@ -227,6 +232,32 @@ public class GuessWhomGame : IGame
         _crossedOut.Clear();
         _turn = null;
         _result = null;
+        _redPlayer = null;
+    }
+
+    private string? BluePlayer()
+    {
+        if (_redPlayer is null)
+        {
+            return null;
+        }
+
+        return OpponentOf(_redPlayer);
+    }
+
+    private string? TeamOf(string playerName)
+    {
+        if (_redPlayer is null)
+        {
+            return null;
+        }
+
+        if (playerName == _redPlayer)
+        {
+            return "red";
+        }
+
+        return "blue";
     }
 
     private string OpponentOf(string playerName)
