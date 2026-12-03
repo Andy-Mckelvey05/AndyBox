@@ -17,4 +17,5 @@ A PC on your home network runs the AndyBox server. The TV opens AndyBox in its w
 
 | Game | What it is |
 |---|---|
-| **[Chatty Cathy](games\chatty-cathy\chatty-cathy.md)** | A Basic Chat Room |
+| **[Chatty Cathy](games/chatty-cathy/chatty-cathy.md)** | A Basic Chat Room |
+| **[Guess Whom](games/guess-whom/guess-whom.md)** | Two players, one secret character each. Guess theirs first. |

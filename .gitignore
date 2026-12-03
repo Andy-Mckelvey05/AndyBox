@@ -29,3 +29,7 @@ Desktop.ini
 .env.*
 !.env.example
 appsettings.*.local.json
+
+# Guess Whom: only the default character set is committed
+games/guess-whom/sets/*
+!games/guess-whom/sets/default/
