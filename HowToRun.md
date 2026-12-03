@@ -23,6 +23,8 @@ Run it again whenever `package.json` changes, for example after pulling someone 
 
 ## Start it
 
+Double-click `shortcut/AndyBox.bat`, or run this from the `AndyBox` folder:
+
 ```bash
 npm start
 ```
