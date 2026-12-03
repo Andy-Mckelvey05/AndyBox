@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AndyBox.Sdk\AndyBox.Sdk.csproj" />
     <ProjectReference Include="..\..\games\chatty-cathy\server\ChattyCathy.Server.csproj" />
+    <ProjectReference Include="..\..\games\guess-whom\server\GuessWhom.Server.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

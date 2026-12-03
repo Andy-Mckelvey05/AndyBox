@@ -1,6 +1,7 @@
 using AndyBox.Host;
 using AndyBox.Sdk;
 using ChattyCathy.Server;
+using GuessWhom.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,7 @@ builder.Services.AddSingleton<Updates>();
 
 // Add new games here:
 builder.Services.AddSingleton<IGame, ChattyCathyGame>();
+builder.Services.AddSingleton<IGame, GuessWhomGame>();
 
 var app = builder.Build();
 
