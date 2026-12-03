@@ -19,92 +19,150 @@ public class Sessions
 
     private Session Get(string gameId)
     {
-        if (!_sessions.TryGetValue(gameId, out var session)) _sessions[gameId] = session = new Session();
+        if (!_sessions.TryGetValue(gameId, out var session)) 
+        { 
+            _sessions[gameId] = session = new Session(); 
+        }
         return session;
     }
 
     // ----- Host -----
 
-    public enum ClaimResult { AlreadyHost, Claimed, TakenByAnotherScreen }
-
-    public ClaimResult ClaimHost(string gameId, string? hostToken, out string? newToken)
+    public HostClaimResult ClaimHost(string gameId, string? hostToken, out string? newToken)
     {
         newToken = null;
         lock (_lock)
         {
             var session = Get(gameId);
-            if (Tokens.Matches(hostToken, session.HostTokenHash)) return ClaimResult.AlreadyHost;
-            if (session.HostTokenHash is not null && session.HostConnections.Count > 0) return ClaimResult.TakenByAnotherScreen;
+            if (Tokens.Matches(hostToken, session.HostTokenHash)) 
+            {
+                return HostClaimResult.AlreadyHost;
+            }
+            if (session.HostTokenHash is not null && session.HostConnections.Count > 0)
+            { 
+                return HostClaimResult.TakenByAnotherScreen; 
+            }
 
             newToken = Tokens.New();
             session.HostTokenHash = Tokens.Hash(newToken);
-            return ClaimResult.Claimed;
+            return HostClaimResult.Claimed;
         }
     }
 
     public bool IsHost(string gameId, string? hostToken)
     {
-        lock (_lock) return Tokens.Matches(hostToken, Get(gameId).HostTokenHash);
+        lock (_lock)
+        {
+            return Tokens.Matches(hostToken, Get(gameId).HostTokenHash);
+        }
     }
 
     public void AddHostConnection(string gameId, string connectionId)
     {
-        lock (_lock) Get(gameId).HostConnections.Add(connectionId);
+        lock (_lock)
+        {
+            Get(gameId).HostConnections.Add(connectionId);
+        }
     }
 
     public void RemoveConnection(string connectionId)
     {
         lock (_lock)
-            foreach (var session in _sessions.Values) session.HostConnections.Remove(connectionId);
+        {
+            foreach (var session in _sessions.Values)
+            {
+                session.HostConnections.Remove(connectionId);
+            }
+        }
     }
 
     public void End(string gameId)
     {
-        lock (_lock) _sessions.Remove(gameId);
+        lock (_lock)
+        {
+            _sessions.Remove(gameId);
+        }
     }
 
     // ----- Players -----
 
-    public enum JoinResult { Joined, InvalidName, NameTaken }
-
-    public JoinResult TryJoin(string gameId, string rawName, out string name, out string? playerToken)
+    public PlayerJoinResult TryJoin(string gameId, string rawName, out string name, out string? playerToken)
     {
         playerToken = null;
         name = Regex.Replace(rawName ?? "", @"\s+", " ").Trim();
-        if (name.Length is 0 or > MaxNameLength) return JoinResult.InvalidName;
+        if (name.Length is 0 or > MaxNameLength) 
+        {
+            return PlayerJoinResult.InvalidName;
+        }
 
         lock (_lock)
         {
             var session = Get(gameId);
             var taken = name;
-            if (session.PlayersByTokenHash.Values.Any(p => string.Equals(p.Name, taken, StringComparison.OrdinalIgnoreCase)))
-                return JoinResult.NameTaken;
+            if (IsNameTaken(session, taken))
+            {
+                return PlayerJoinResult.NameTaken;
+            }
 
             playerToken = Tokens.New();
             session.PlayersByTokenHash[Tokens.Hash(playerToken)] = new Player(Guid.NewGuid(), name);
-            return JoinResult.Joined;
+            return PlayerJoinResult.Joined;
         }
+    }
+
+    private static bool IsNameTaken(Session session, string name)
+    {
+        foreach (var player in session.PlayersByTokenHash.Values)
+        {
+            if (string.Equals(player.Name, name, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public Player? Leave(string gameId, string? playerToken)
     {
         if (playerToken is null) return null;
-        lock (_lock) return Get(gameId).PlayersByTokenHash.Remove(Tokens.Hash(playerToken), out var player) ? player : null;
+        lock (_lock) 
+        { 
+            return Get(gameId).PlayersByTokenHash.Remove(Tokens.Hash(playerToken), out var player) ? player : null; 
+        }
     }
 
     public Player? FindPlayer(string gameId, string? playerToken)
     {
-        if (playerToken is null) return null;
-        lock (_lock) return Get(gameId).PlayersByTokenHash.GetValueOrDefault(Tokens.Hash(playerToken));
+        if (playerToken is null) 
+        {
+            return null;
+        }
+        lock (_lock) 
+        {
+            return Get(gameId).PlayersByTokenHash.GetValueOrDefault(Tokens.Hash(playerToken));
+        }
     }
 
     public Player[] Players(string gameId)
     {
-        lock (_lock) return Get(gameId).PlayersByTokenHash.Values.ToArray();
+        lock (_lock) 
+        { 
+            return Get(gameId).PlayersByTokenHash.Values.ToArray(); 
+        }
     }
 
     public string[] PlayerNames(string gameId)
     {
-        lock (_lock) return Get(gameId).PlayersByTokenHash.Values.Select(p => p.Name).ToArray();
+        lock (_lock)
+        {
+            var names = new List<string>();
+            foreach (var player in Get(gameId).PlayersByTokenHash.Values)
+            {
+                names.Add(player.Name);
+            }
+
+            return names.ToArray();
+        }
     }
 }

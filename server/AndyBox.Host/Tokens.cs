@@ -5,11 +5,29 @@ namespace AndyBox.Host;
 
 public static class Tokens
 {
-    public static string New() => Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
+    public static string New()
+    {
+        var randomBytes = RandomNumberGenerator.GetBytes(24);
+        return Convert.ToHexString(randomBytes);
+    }
 
-    public static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+    public static string Hash(string token)
+    {
+        var tokenBytes = Encoding.UTF8.GetBytes(token);
+        var hashBytes = SHA256.HashData(tokenBytes);
+        return Convert.ToHexString(hashBytes);
+    }
 
-    public static bool Matches(string? token, string? hash) =>
-        token is not null && hash is not null &&
-        CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(Hash(token)), Encoding.UTF8.GetBytes(hash));
+    public static bool Matches(string? token, string? hash)
+    {
+        if (token == null || hash == null)
+        {
+            return false;
+        }
+
+        var expectedBytes = Encoding.UTF8.GetBytes(Hash(token));
+        var actualBytes = Encoding.UTF8.GetBytes(hash);
+
+        return CryptographicOperations.FixedTimeEquals(expectedBytes, actualBytes);
+    }
 }

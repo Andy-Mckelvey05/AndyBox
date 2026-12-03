@@ -12,7 +12,10 @@ public interface IGame
 
     void Reset();
 
-    object? GetPlayerView(string playerName) => null;
+    object? GetPlayerView(string playerName)
+    {
+        return null;
+    }
 
     void PlayerJoined(string playerName) { }
 

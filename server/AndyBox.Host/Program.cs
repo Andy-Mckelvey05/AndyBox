@@ -21,7 +21,17 @@ app.MapAndyBoxApi();
 app.MapHub<GameHub>("/hub");
 app.MapFallbackToFile("index.html");
 
-app.Lifetime.ApplicationStarted.Register(() =>
-    Console.WriteLine($"\n  AndyBox is running. Open this on the TV: http://{LanAddress.Find() ?? "localhost"}:5000\n"));
+app.Lifetime.ApplicationStarted.Register(PrintStartupMessage);
+
+void PrintStartupMessage()
+{
+    var address = LanAddress.Find();
+    if (address == null)
+    {
+        address = "localhost";
+    }
+
+    Console.WriteLine($"\n  AndyBox is running on: http://{address}:5000\n");
+}
 
 app.Run();

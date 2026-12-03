@@ -5,19 +5,39 @@ namespace AndyBox.Host;
 
 public class GameHub(Sessions sessions, Games games, Updates updates) : Hub
 {
-    public static string HostGroup(string gameId) => $"host:{gameId}";
-    public static string PlayerGroup(string gameId) => $"players:{gameId}";
-    public static string PlayerGroup(string gameId, Guid playerId) => $"player:{gameId}:{playerId}";
+    public static string HostGroup(string gameId)
+    {
+        return $"host:{gameId}";
+    }
 
-    private HttpRequest? Request => Context.GetHttpContext()?.Request;
+    public static string PlayerGroup(string gameId)
+    {
+        return $"players:{gameId}";
+    }
+
+    public static string PlayerGroup(string gameId, Guid playerId)
+    {
+        return $"player:{gameId}:{playerId}";
+    }
+
+    private HttpRequest? Request
+    {
+        get 
+        { 
+            return Context.GetHttpContext()?.Request; 
+        }
+    }
 
     // ----- Host -----
 
     public async Task WatchAsHost(string gameId)
     {
         var game = games.Find(gameId) ?? throw new HubException($"Unknown game \"{gameId}\".");
+
         if (!sessions.IsHost(gameId, Cookies.Read(Request, Cookies.HostName(gameId))))
+        {
             throw new HubException("This screen isn't hosting this game.");
+        }
 
         sessions.AddHostConnection(gameId, Context.ConnectionId);
         await Groups.AddToGroupAsync(Context.ConnectionId, HostGroup(gameId));
@@ -33,8 +53,7 @@ public class GameHub(Sessions sessions, Games games, Updates updates) : Hub
     public async Task WatchAsPlayer(string gameId)
     {
         var game = games.Find(gameId) ?? throw new HubException($"Unknown game \"{gameId}\".");
-        var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId)))
-            ?? throw new HubException("Join the game first.");
+        var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId))) ?? throw new HubException("Join the game first.");
 
         await Groups.AddToGroupAsync(Context.ConnectionId, PlayerGroup(gameId));
         await Groups.AddToGroupAsync(Context.ConnectionId, PlayerGroup(gameId, player.Id));
@@ -47,8 +66,7 @@ public class GameHub(Sessions sessions, Games games, Updates updates) : Hub
     public async Task SendAction(string gameId, string type, JsonElement payload)
     {
         var game = games.Find(gameId) ?? throw new HubException($"Unknown game \"{gameId}\".");
-        var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId)))
-            ?? throw new HubException("Join the game first.");
+        var player = sessions.FindPlayer(gameId, Cookies.Read(Request, Cookies.PlayerName(gameId))) ?? throw new HubException("Join the game first.");
 
         lock (games.Lock) game.HandleAction(player.Name, type, payload);
         await updates.SendAsync(gameId);

@@ -1,20 +1,98 @@
+using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-namespace AndyBox.Host;
-
 public static class LanAddress
 {
-    public static string? Find() =>
-        NetworkInterface.GetAllNetworkInterfaces()
-            .Where(n => n.OperationalStatus == OperationalStatus.Up
-                        && n.NetworkInterfaceType is not (NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel))
-            .Select(n => (Nic: n, Props: n.GetIPProperties()))
-            .SelectMany(x => x.Props.UnicastAddresses
-                .Where(a => a.Address.AddressFamily == AddressFamily.InterNetwork && !a.Address.ToString().StartsWith("169.254."))
-                .Select(a => (x.Nic, x.Props, a.Address)))
-            .OrderByDescending(x => x.Props.GatewayAddresses.Any(g => !g.Address.Equals(System.Net.IPAddress.Any)))
-            .ThenByDescending(x => x.Nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
-            .Select(x => x.Address.ToString())
-            .FirstOrDefault();
+    public static string? Find()
+    {
+        string? bestAddress = null;
+        var bestScore = -1;
+
+        foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
+        {
+            if (!IsUsableInterface(nic))
+            {
+                continue;
+            }
+
+            var props = nic.GetIPProperties();
+            var score = Score(nic, props);
+
+            foreach (var unicast in props.UnicastAddresses)
+            {
+                if (!IsUsableAddress(unicast.Address))
+                {
+                    continue;
+                }
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestAddress = unicast.Address.ToString();
+                }
+            }
+        }
+
+        return bestAddress;
+    }
+
+    private static bool IsUsableInterface(NetworkInterface nic)
+    {
+        if (
+            nic.OperationalStatus != OperationalStatus.Up 
+            || nic.NetworkInterfaceType == NetworkInterfaceType.Loopback 
+            || nic.NetworkInterfaceType == NetworkInterfaceType.Tunnel
+            )
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private static bool IsUsableAddress(IPAddress address)
+    {
+        if (address.AddressFamily != AddressFamily.InterNetwork)
+        {
+            return false;
+        }
+
+        if (address.ToString().StartsWith("169.254."))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private static int Score(NetworkInterface nic, IPInterfaceProperties props)
+    {
+        var score = 0;
+
+        if (HasGateway(props))
+        {
+            score += 2;
+        }
+
+        if (nic.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
+        {
+            score += 1;
+        }
+
+        return score;
+    }
+
+    private static bool HasGateway(IPInterfaceProperties props)
+    {
+        foreach (var gateway in props.GatewayAddresses)
+        {
+            if (!gateway.Address.Equals(IPAddress.Any))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
