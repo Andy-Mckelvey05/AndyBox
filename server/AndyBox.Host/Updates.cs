@@ -4,6 +4,18 @@ namespace AndyBox.Host;
 
 public class Updates(Sessions sessions, Games games, IHubContext<GameHub> hub)
 {
+    public async Task SendPlayersAsync(string gameId)
+    {
+        var game = games.Find(gameId);
+        if (game is null)
+        {
+            return;
+        }
+
+        var names = sessions.PlayerNames(gameId);
+        await hub.Clients.Group(GameHub.HostGroup(gameId)).SendAsync("Players", names, game.MaxPlayers);
+    }
+
     public async Task SendAsync(string gameId)
     {
         var game = games.Find(gameId);

@@ -86,7 +86,7 @@ public class Sessions
 
     // ----- Players -----
 
-    public PlayerJoinResult TryJoin(string gameId, string rawName, out string name, out string? playerToken)
+    public PlayerJoinResult TryJoin(string gameId, string rawName, int? maxPlayers, out string name, out string? playerToken)
     {
         playerToken = null;
         name = Regex.Replace(rawName ?? "", @"\s+", " ").Trim();
@@ -98,6 +98,11 @@ public class Sessions
         lock (_lock)
         {
             var session = Get(gameId);
+            if (maxPlayers is not null && session.PlayersByTokenHash.Count >= maxPlayers)
+            {
+                return PlayerJoinResult.GameFull;
+            }
+
             var taken = name;
             if (IsNameTaken(session, taken))
             {

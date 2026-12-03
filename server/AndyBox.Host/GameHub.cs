@@ -44,8 +44,25 @@ public class GameHub(Sessions sessions, Games games, Updates updates) : Hub
 
         object view;
         lock (games.Lock) view = game.GetHostView();
-        await Clients.Caller.SendAsync("Players", sessions.PlayerNames(gameId));
+        await Clients.Caller.SendAsync("Players", sessions.PlayerNames(gameId), game.MaxPlayers);
         await Clients.Caller.SendAsync("HostView", view);
+    }
+
+    public async Task HostAction(string gameId, string type, JsonElement payload)
+    {
+        var game = games.Find(gameId) ?? throw new HubException($"Unknown game \"{gameId}\".");
+
+        if (!sessions.IsHost(gameId, Cookies.Read(Request, Cookies.HostName(gameId))))
+        {
+            throw new HubException("This screen isn't hosting this game.");
+        }
+
+        lock (games.Lock)
+        {
+            game.HandleHostAction(type, payload);
+        }
+
+        await updates.SendAsync(gameId);
     }
 
     // ----- Players -----

@@ -5,4 +5,5 @@ public enum PlayerJoinResult
     Joined,
     InvalidName,
     NameTaken,
+    GameFull,
 }

@@ -78,7 +78,7 @@ public static class Endpoints
         return Results.Ok();
     }
 
-    private static async Task<IResult> JoinPlayer(string gameId, JoinRequest body, HttpResponse res, Sessions sessions, Games games, IHubContext<GameHub> hub, Updates updates)
+    private static async Task<IResult> JoinPlayer(string gameId, JoinRequest body, HttpResponse res, Sessions sessions, Games games, Updates updates)
     {
         var game = games.Find(gameId);
         if (game is null)
@@ -86,7 +86,7 @@ public static class Endpoints
             return Error(404, $"Unknown game \"{gameId}\".");
         }
 
-        var result = sessions.TryJoin(gameId, body.Name, out var name, out var token);
+        var result = sessions.TryJoin(gameId, body.Name, game.MaxPlayers, out var name, out var token);
 
         if (result == PlayerJoinResult.InvalidName)
         {
@@ -98,6 +98,12 @@ public static class Endpoints
             return Error(409, $"Someone is already called {name}.");
         }
 
+        if (result == PlayerJoinResult.GameFull)
+        {
+            var response = new { error = $"This game has a max of {game.MaxPlayers} players.", maxPlayers = game.MaxPlayers };
+            return Results.Json(response, statusCode: 409);
+        }
+
         Cookies.Set(res, Cookies.PlayerName(gameId), token!);
 
         lock (games.Lock)
@@ -105,7 +111,7 @@ public static class Endpoints
             game.PlayerJoined(name);
         }
 
-        await hub.Clients.Group(GameHub.HostGroup(gameId)).SendAsync("Players", sessions.PlayerNames(gameId));
+        await updates.SendPlayersAsync(gameId);
         await updates.SendAsync(gameId);
         return Results.Ok();
     }
@@ -123,7 +129,7 @@ public static class Endpoints
         return Results.Ok(new { name = player.Name });
     }
 
-    private static async Task<IResult> LeaveGame(string gameId, HttpRequest req, HttpResponse res, Sessions sessions, Games games, IHubContext<GameHub> hub, Updates updates)
+    private static async Task<IResult> LeaveGame(string gameId, HttpRequest req, HttpResponse res, Sessions sessions, Games games, Updates updates)
     {
         var playerToken = Cookies.Read(req, Cookies.PlayerName(gameId));
         var player = sessions.Leave(gameId, playerToken);
@@ -144,7 +150,7 @@ public static class Endpoints
             }
         }
 
-        await hub.Clients.Group(GameHub.HostGroup(gameId)).SendAsync("Players", sessions.PlayerNames(gameId));
+        await updates.SendPlayersAsync(gameId);
         await updates.SendAsync(gameId);
         return Results.Ok();
     }

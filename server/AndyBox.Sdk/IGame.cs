@@ -17,6 +17,16 @@ public interface IGame
         return null;
     }
 
+    int? MaxPlayers
+    {
+        get
+        {
+            return null;
+        }
+    }
+
+    void HandleHostAction(string type, JsonElement payload) { }
+
     void PlayerJoined(string playerName) { }
 
     void PlayerLeft(string playerName) { }

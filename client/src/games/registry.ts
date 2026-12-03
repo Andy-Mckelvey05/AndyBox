@@ -1,7 +1,10 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import defaultLogo from "../assets/default-logo.png";
 
-export type HostViewProps = { view: unknown };
+export type HostViewProps = {
+  view: unknown;
+  send: (type: string, payload: unknown) => Promise<void>;
+};
 export type PlayerViewProps = {
   view: unknown;
   send: (type: string, payload: unknown) => Promise<void>;

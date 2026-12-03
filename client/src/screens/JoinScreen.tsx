@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { findGame } from "../games/registry";
-import { api } from "../lib/api";
+import { api, ApiError } from "../lib/api";
 
 export default function JoinScreen() {
   const { gameId = "" } = useParams();
@@ -35,7 +35,8 @@ export default function JoinScreen() {
               await api("POST", `/games/${game.id}/players`, { name });
               navigate(`/play/${game.id}`, { replace: true });
             } catch (err) {
-              setError((err as Error).message);
+              const max = err instanceof ApiError ? err.data?.maxPlayers : undefined;
+              setError(max ? `Error 409: ${game.name} has a max of ${max} players.` : (err as Error).message);
             }
           }}
         >
