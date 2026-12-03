@@ -1,6 +1,6 @@
 # Adding a game
 
-Replace `new-game` / `NewGame` with your game's name throughout.
+Back to **[ReadMe.md](../ReadMe.md)**
 
 ## 1. Add the game folder
 

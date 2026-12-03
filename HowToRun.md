@@ -1,5 +1,7 @@
 # How to run AndyBox
 
+Back to **[ReadMe.md](ReadMe.md)**
+
 ## What you need
 
 | Tool | Version |
@@ -28,7 +30,7 @@ npm start
 This builds the website and the server, then starts the server. When it's ready it prints the address to open on the TV:
 
 ```
-AndyBox is running. Open this on the TV: ...
+AndyBox is running on: ...
 ```
 
 Press **Ctrl+C** to stop it.
