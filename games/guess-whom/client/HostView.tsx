@@ -4,12 +4,28 @@ import FaceCard from "./FaceCard";
 import FaceGrid from "./FaceGrid";
 import { characterSets, findFace, findSet } from "./sets";
 import type { GuessResult, HostState } from "./types";
+import wonSound from "./GuessWhom-GameWon.wav";
+import lostSound from "./GuessWhom-GameLost.wav";
+import nextTurnSound from "./GuessWhom-NextTurn.wav";
 import "./shared.css";
 import "./HostView.css";
 
 export default function HostView({ view, send }: HostViewProps) {
   const state = view as HostState | null;
   const [preview, setPreview] = useState<string | null>(null);
+  const lastTurn = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (state?.phase !== "playing") {
+      lastTurn.current = null;
+      return;
+    }
+    if (lastTurn.current !== null && lastTurn.current !== state.turn) {
+      new Audio(nextTurnSound).play().catch(() => {});
+    }
+    lastTurn.current = state.turn;
+  }, [state?.phase, state?.turn]);
+
   if (!state) return <div className="gw-tv" />;
 
   const set = findSet(state.set);
@@ -110,6 +126,7 @@ function Reveal({ result, send, setId }: { result: GuessResult; send: HostViewPr
   sendRef.current = send;
 
   useEffect(() => {
+    new Audio(result.correct ? wonSound : lostSound).play().catch(() => {});
     const timer = setTimeout(() => sendRef.current("finish", {}), 6000);
     return () => clearTimeout(timer);
   }, []);
@@ -126,10 +143,7 @@ function Reveal({ result, send, setId }: { result: GuessResult; send: HostViewPr
           {answer && <FaceCard face={answer} />}
         </div>
       </div>
-      <p className={result.correct ? "gw-winner gw-winner-correct" : "gw-winner gw-winner-wrong"}>
-        {result.correct ? "Correct! " : "Wrong! "}
-        {result.winner} wins!
-      </p>
+            <p className="gw-winner">{result.correct ? "Correct!" : "Incorrect!"}</p>
     </div>
   );
 }
