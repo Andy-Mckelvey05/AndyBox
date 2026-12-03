@@ -13,7 +13,7 @@ export default function HomeScreen() {
         <div className="game-list">
           {games.map((game) => (
             <button key={game.id} className="game-card" onClick={() => navigate(`/games/${game.id}`)}>
-              <img src={game.logo} alt="" width={96} height={96} />
+              <img src={game.logo} alt="" />
               <strong>{game.name}</strong>
               <span>{game.description}</span>
             </button>
